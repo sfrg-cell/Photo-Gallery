@@ -1,25 +1,47 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from 'react';
+import NavBar from './components/NavBar';
+import LoginForm from './components/LoginForm';
+import Gallery from './components/Gallery';
+import AboutSection from './components/AboutSection';
+import PhotoModal from './components/PhotoModal';
+import Preloader from './components/Preloader';
 
 function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <Preloader />;
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <NavBar
+        onHomeClick={() => setCurrentPage('home')}
+        onAboutClick={() => setCurrentPage('about')}
+        onLoginClick={() => setCurrentPage('login')}
+      />
+
+      {currentPage === 'home' && (
+        <>
+          <Gallery />
+          <PhotoModal />
+        </>
+      )}
+
+      {currentPage === 'about' && <AboutSection />}
+      {currentPage === 'login' && <LoginForm />}
     </div>
   );
 }
 
 export default App;
+
+
+
+
