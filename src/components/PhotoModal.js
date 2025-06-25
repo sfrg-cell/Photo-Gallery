@@ -22,7 +22,7 @@ function PhotoModal({ photo, show, onClose }) {
         </div>
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="primary" onClick={onClose}>
+        <Button variant="dark" onClick={onClose}>
           Закрити
         </Button>
       </Modal.Footer>

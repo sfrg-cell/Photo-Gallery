@@ -1,16 +1,14 @@
 import React from 'react';
 import { useState } from 'react';
-import Form from 'react-bootstrap/Form';
-import Button from 'react-bootstrap/Button';
-import Alert from 'react-bootstrap/Alert';
+import { Form, Button, Alert } from 'react-bootstrap';
 
 function LoginForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
     const cleanEmail = email.trim();
     const cleanPassword = password.trim();
@@ -46,7 +44,7 @@ function LoginForm() {
   };
 
   return (
-    <Form onSubmit={handleSubmit} className="p-4 shadow-sm rounded bg-light" style={{ maxWidth: '400px', margin: '0 auto' }}>
+    <Form onSubmit={handleSubmit} className="p-4 bg-light shadow-sm rounded" style={{ maxWidth: '400px', margin: '0 auto' }}>
       <h3 className="text-center mb-4">Вхід до галереї</h3>
 
       {error && <Alert variant="danger">{error}</Alert>}
@@ -57,7 +55,7 @@ function LoginForm() {
           type="email"
           placeholder="Введіть email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(event) => setEmail(event.target.value)}
           maxLength="50"
         />
       </Form.Group>
@@ -68,7 +66,7 @@ function LoginForm() {
           type="password"
           placeholder="Мінімум 6 символів"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={(event) => setPassword(event.target.value)}
           maxLength="50"
         />
       </Form.Group>

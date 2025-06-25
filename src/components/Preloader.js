@@ -1,4 +1,3 @@
-// Preloader.js
 import Spinner from 'react-bootstrap/Spinner';
 
 function Preloader() {
@@ -17,7 +16,7 @@ function Preloader() {
 
   return (
     <div style={preloaderStyle}>
-      <Spinner animation="border" variant="primary" />
+      <Spinner animation="grow" />;
     </div>
   );
 }

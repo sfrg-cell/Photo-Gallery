@@ -9,7 +9,7 @@ function PhotoCard({ photo, onClick }) {
     >
       <Card.Img variant="top" src={photo.download_url} alt={photo.author} />
       <Card.Body>
-        <Card.Title>Автор: {photo.author}</Card.Title>
+        <Card.Title>{photo.author}</Card.Title>
       </Card.Body>
     </Card>
   );
