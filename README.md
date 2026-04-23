@@ -9,6 +9,12 @@ A responsive photo gallery application built with React, inspired by Unsplash. T
 - **User Experience**: Includes a custom Preloader for smooth data transition and a responsive navigation bar.
 - **Responsive Design**: Built with React-Bootstrap to ensure compatibility across all device sizes.
 
+## Deployment
+
+- **Multi-stage Docker Build**: Uses Node.js for building and a lightweight Nginx image for serving, significantly reducing the final image size.
+- **Security**: Based on a non-privileged Nginx image to run the container without root access.
+- **Docker Compose**: Ready-to-use orchestration for quick and consistent local deployment.
+
 ## Project Structure
 
 - `components/`: Modular React components (NavBar, Gallery, LoginForm, etc.).
@@ -19,7 +25,19 @@ A responsive photo gallery application built with React, inspired by Unsplash. T
 
 - **Frontend**: React.js
 - **Styling**: React-Bootstrap, CSS
+- **Infrastructure**: Docker, Docker Compose, Nginx
 - **Data**: Picsum API
+
+## Building and running the application
+
+### Build and run a container 
+`docker compose up --build`
+
+### Stop and remove containers
+`docker compose down`
+
+Application will be available at http://localhost:8080.
+
 
 ## Academic Context
 
